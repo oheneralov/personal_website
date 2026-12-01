@@ -12,8 +12,9 @@ const LINES = RED_HAT_SCENES.flatMap((scene) => scene.lines);
 
 afterEach(cleanup);
 
-function renderRedHat() {
-  const speak = vi.fn();
+// Without a voice (`speak` returns nothing) every line goes on after LINE_MS; a voice that returns
+// true and never ends keeps the tale on its current line.
+function renderRedHat({ speak = vi.fn() } = {}) {
   const stop = vi.fn();
   const rendered = render(<RedHat durationOf={quickLines} speak={speak} stop={stop} />);
   return { ...rendered, user: userEvent.setup(), speak, stop };
@@ -28,7 +29,7 @@ describe('RedHat', () => {
   });
 
   it('shows and voices the first line in Polish with its translation after Start', async () => {
-    const { user, speak } = renderRedHat();
+    const { user, speak } = renderRedHat({ speak: vi.fn(() => true) });
     const [first] = LINES;
 
     await user.click(screen.getByRole('button', { name: 'Start' }));
@@ -56,9 +57,10 @@ describe('RedHat', () => {
 
     expect(speak.mock.calls.map(([text]) => text)).toEqual(LINES.map((line) => line.pl));
 
+    const callsBefore = speak.mock.calls.length;
     await user.click(screen.getByRole('button', { name: 'Watch again' }));
 
-    expect(screen.getByText(LINES[0].pl)).toBeTruthy();
+    expect(speak.mock.calls[callsBefore][0]).toBe(LINES[0].pl);
   });
 
   it('waits for a line to be read to the end before going on', async () => {

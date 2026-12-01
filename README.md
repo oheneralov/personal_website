@@ -13,6 +13,8 @@ A static website for English speakers learning Polish at CEFR levels A1 and A2.
 - Red Hat, a tale to watch: Little Red Riding Hood walks to her grandmother, meets the wolf and
   says what she sees in simple Polish, read aloud by the browser; the story lives in
   `src/data/redHat.js`
+- Classroom, a lesson to listen to: a teacher writes short Polish phrases on the blackboard and
+  reads each one aloud, then its English translation; the phrases live in `src/data/classroom.js`
 - progress is stored in the browser's `localStorage`; there is no backend and no sign-in
 
 ## Tech

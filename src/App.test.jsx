@@ -83,6 +83,22 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();
   });
 
+  it('offers Classroom on the home page and in the menu and opens it', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+
+    expect(
+      within(screen.getByRole('navigation', { name: 'Main' }))
+        .getByRole('link', { name: 'Classroom' })
+        .getAttribute('href'),
+    ).toBe('/classroom');
+
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: /Classroom/ }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Classroom' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();
+  });
+
   it('opens the about page from the menu with the game and its author', async () => {
     const user = userEvent.setup();
     renderApp('/');

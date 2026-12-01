@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
 import { ALL_UNITS, LEVELS } from '../data/course';
+import CLASSROOM_PHRASES from '../data/classroom';
 import ENCOUNTERS from '../data/game';
 import RED_HAT_SCENES from '../data/redHat';
 import TETRIS_WORDS from '../data/tetris';
@@ -108,6 +109,22 @@ export default function HomePage() {
             ang lobo: bawat eksena ay isinasalaysay at binabasa nang malakas sa simpleng Polish.
           </p>
           <span className="card__status">{RED_HAT_SCENES.length} scenes · just watch</span>
+        </Link>
+        <Link className="card" to="/classroom">
+          <span className="badge">Game</span>
+          <h2>Classroom</h2>
+          <p className="translation translation--title" lang="tl">
+            Silid-aralan
+          </p>
+          <p>
+            Sit in a Polish lesson: the teacher writes short phrases on the board and reads each one
+            aloud, first in Polish and then in English.
+          </p>
+          <p className="translation" lang="tl">
+            Umupo sa isang aralin sa Polish: isinusulat ng guro ang maiikling parirala sa pisara at
+            binabasa nang malakas ang bawat isa, una sa Polish at pagkatapos sa Ingles.
+          </p>
+          <span className="card__status">{CLASSROOM_PHRASES.length} phrases · just listen</span>
         </Link>
       </div>
     </>

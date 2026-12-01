@@ -10,16 +10,17 @@ export function canSpeak() {
 let currentUtterance = null;
 
 /**
- * Reads Polish text aloud with the browser's built-in speech synthesis, when available. `pitch`
- * and `rate` let a story give its characters different voices; `onEnd` is called once the text
- * has been read. Returns whether the text is being read.
+ * Reads text aloud in `lang` (a BCP 47 tag such as 'pl-PL' or 'en-GB') with the browser's
+ * built-in speech synthesis, when available. `pitch` and `rate` let a story give its characters
+ * different voices; `onEnd` is called once the text has been read. Returns whether the text is
+ * being read.
  */
-export function speakPolish(text, { pitch = 1, rate = 0.9, onEnd } = {}) {
+export function speakText(text, { lang = 'pl-PL', pitch = 1, rate = 0.9, onEnd } = {}) {
   if (!canSpeak()) {
     return false;
   }
   const utterance = new window.SpeechSynthesisUtterance(text);
-  utterance.lang = 'pl-PL';
+  utterance.lang = lang;
   utterance.pitch = pitch;
   utterance.rate = rate;
   if (onEnd) {
@@ -29,6 +30,11 @@ export function speakPolish(text, { pitch = 1, rate = 0.9, onEnd } = {}) {
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(currentUtterance);
   return true;
+}
+
+/** Reads Polish text aloud; see `speakText` for the options. */
+export function speakPolish(text, options = {}) {
+  return speakText(text, { ...options, lang: 'pl-PL' });
 }
 
 /** Silences whatever is being read aloud. */
