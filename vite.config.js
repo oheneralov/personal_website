@@ -9,4 +9,9 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{js,jsx}'],
   },
+  preview: {
+    host: '127.0.0.1',
+    port: 5474,
+    allowedHosts: ['alexgeneralov.com']
+  }
 });
